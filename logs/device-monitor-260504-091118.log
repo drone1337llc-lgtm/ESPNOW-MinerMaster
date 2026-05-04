@@ -1,0 +1,157 @@
+
+
+########################################################
+#     ESP32 MINING MASTER - DUAL WIFI                  #
+########################################################
+
+========================================
+[Config] Verifying Credentials...
+[Config] AP_SSID: 'ESP-Miner-Master' (16 chars)
+[Config] AP_PASSWORD: '' (0 chars)
+[Config] WIFI_CHANNEL: 5
+[Config] PMK: 01234567890123456789012345678901
+========================================
+Step 6: Initializing LED...
+Step 6: LED initialized
+Step 7: Setting up Dual WiFi...
+========================================
+[WiFi] Setting up Dual WiFi (AP+STA)...
+========================================
+[WiFi] esp_wifi_set_channel(5): 0
+[WiFi] Starting Access Point...
+[WiFi] AP created successfully!
+[WiFi] AP SSID: ESP-Miner-Master
+[WiFi] AP Password: (OPEN)
+[WiFi] AP IP: 192.168.4.1
+[WiFi] AP Channel: 5
+[WiFi] Connecting to Router...
+[WiFi] SSID: Patricia27680
+..[ 12352][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 39 - TIMEOUT
+.
+[WiFi] Connected to Router!
+[WiFi] STA IP: 192.168.68.21
+[WiFi] STA Channel: 5
+[WiFi] RSSI: -15 dBm
+[WiFi] Forcing channel back to AP channel...
+[WiFi] Channel forced to: 5
+========================================
+[WiFi] Dual WiFi Setup Complete!
+========================================
+Step 8: Initializing ESP-NOW...
+========================================
+[ESP-NOW] Starting setup...
+========================================
+[ESP-NOW] Using channel: 5
+[ESP-NOW] esp_now_init(): 0
+[ESP-NOW] PMK disabled for initial pairing...
+[ESP-NOW] Adding broadcast peer...
+[ESP-NOW] esp_now_add_peer(broadcast): 0
+[ESP-NOW] Registering receive callback...
+[ESP-NOW] Callback registered
+========================================
+[ESP-NOW] Setup Complete (UNENCRYPTED)!
+========================================
+========================================
+[ESP-NOW] MASTER MAC ADDRESS:
+E0:72:A1:E7:41:3C
+========================================
+⚠️  COPY THIS MAC TO WORKER config.h IF NOT USING AUTO-SCAN!
+========================================
+Step 9: Connecting to Pool...
+[Stratum] Sending subscribe...
+{"id": 1, "method": "mining.subscribe", "params": ["ESPMiner/2.0"]}
+[Stratum] Subscribed - Extranonce1: e4c53dc3, Size: 4
+[Stratum] Sending authorize...
+{"id": 2, "method": "mining.authorize", "params": ["bc1q5057sfxgs5nc5703wk9x7ecvsc95042tmyskk8", "x"]}
+[Stratum] Suggest difficulty: {"id":3,"method":"mining.suggest_difficulty","params":[0.001000]}
+
+[Pool] Suggested difficulty: 0.001
+[Pool] Connected successfully!
+
+########################################################
+#  SETUP COMPLETE - WAITING FOR WORKERS                #
+########################################################
+
+========================================
+[DEBUG] System Status
+========================================
+[DEBUG] AP Channel: 5
+[DEBUG] AP Clients: 0
+[DEBUG] Pool Diff: 0.010000
+[DEBUG] Worker Diff: 0.010000
+[DEBUG] Workers Registered: 0
+[DEBUG] Hello Received: 0
+[DEBUG] Config Sent: 0
+[DEBUG] Result Received: 0
+========================================
+========================================
+[DEBUG] System Status
+========================================
+[DEBUG] AP Channel: 5
+[DEBUG] AP Clients: 0
+[DEBUG] Pool Diff: 0.010000
+[DEBUG] Worker Diff: 0.010000
+[DEBUG] Workers Registered: 0
+[DEBUG] Hello Received: 0
+[DEBUG] Config Sent: 0
+[DEBUG] Result Received: 0
+========================================
+[Stratum] Parsing set_difficulty...
+[Stratum] Difficulty set to: 100000.000000
+[Diff] Pool sent 100000.000000, capping to 0.100000 for workers
+[Stratum] Suggest difficulty: {"id":4,"method":"mining.suggest_difficulty","params":[0.001000]}
+
+[Diff] Pool: 100000.000000, Worker: 0.100000
+[Pool] New job: 438789a
+[Stratum] Parsing set_difficulty...
+[Stratum] Difficulty set to: 0.001000
+[Diff] Pool: 0.001000, Worker: 0.001000
+========================================
+[DEBUG] System Status
+========================================
+[DEBUG] AP Channel: 5
+[DEBUG] AP Clients: 0
+[DEBUG] Pool Diff: 0.001000
+[DEBUG] Worker Diff: 0.001000
+[DEBUG] Workers Registered: 0
+[DEBUG] Hello Received: 0
+[DEBUG] Config Sent: 0
+[DEBUG] Result Received: 0
+========================================
+[Pool] New job: 4387d44
+========================================
+[DEBUG] System Status
+========================================
+[DEBUG] AP Channel: 5
+[DEBUG] AP Clients: 0
+[DEBUG] Pool Diff: 0.001000
+[DEBUG] Worker Diff: 0.001000
+[DEBUG] Workers Registered: 0
+[DEBUG] Hello Received: 0
+[DEBUG] Config Sent: 0
+[DEBUG] Result Received: 0
+========================================
+========================================
+[DEBUG] System Status
+========================================
+[DEBUG] AP Channel: 5
+[DEBUG] AP Clients: 0
+[DEBUG] Pool Diff: 0.001000
+[DEBUG] Worker Diff: 0.001000
+[DEBUG] Workers Registered: 0
+[DEBUG] Hello Received: 0
+[DEBUG] Config Sent: 0
+[DEBUG] Result Received: 0
+========================================
+========================================
+[DEBUG] System Status
+========================================
+[DEBUG] AP Channel: 5
+[DEBUG] AP Clients: 0
+[DEBUG] Pool Diff: 0.001000
+[DEBUG] Worker Diff: 0.001000
+[DEBUG] Workers Registered: 0
+[DEBUG] Hello Received: 0
+[DEBUG] Config Sent: 0
+[DEBUG] Result Received: 0
+========================================
