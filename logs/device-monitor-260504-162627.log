@@ -1,0 +1,57 @@
+[Stratum] Suggest difficulty: {"id":3,"method":"mining.suggest_difficulty","params":[0.001000]}
+
+Pool: Connected
+READY - Waiting for workers...
+========================================
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+[Stratum] Parsing set_difficulty...
+[Stratum] Difficulty set to: 0.001000
+Job 1 broadcast to all workers
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+[ESP-NOW] Unknown command: 0x03 from MAC E0:72:A1:E9:30:0C
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Job 3 broadcast to all workers
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+[ESP-NOW] Unknown command: 0x03 from MAC E0:72:A1:E9:30:0C
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Job 6 broadcast to all workers
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0

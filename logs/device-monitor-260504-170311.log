@@ -1,0 +1,33 @@
+========================================
+ESP32 MINING MASTER
+========================================
+Channel: 1
+Max Workers: 4
+Mode: UNENCRYPTED ESP-NOW (No peer limit)
+[LED] NeoPixel initialized on GPIO 48
+WiFi Channel Set: 1 (result: 0)
+ESP-NOW Init: 0
+Broadcast Peer: 0
+ESP-NOW: Ready for unlimited workers
+Verified Channel: 1 (expected: 1)
+========================================
+MASTER MAC (UPDATE WORKER config.h):
+E0:72:A1:E8:0C:48
+========================================
+WiFi: Connecting to Patricia27680
+.
+WiFi: 192.168.68.25
+[Stratum] Sending subscribe...
+{"id": 1, "method": "mining.subscribe", "params": ["ESPMiner/2.0"]}
+[Stratum] Subscribe failed
+[Stratum] Sending authorize...
+{"id": 2, "method": "mining.authorize", "params": ["bc1q5057sfxgs5nc5703wk9x7ecvsc95042tmyskk8", "x"]}
+[Stratum] Suggest difficulty: {"id":3,"method":"mining.suggest_difficulty","params":[0.001000]}
+
+Pool: Connected
+READY - Waiting for workers...
+========================================
+Workers: 0/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+[Stratum] Parsing set_difficulty...
+[Stratum] Difficulty set to: 0.001000
+Workers: 0/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0

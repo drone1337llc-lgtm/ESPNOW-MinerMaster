@@ -1,0 +1,26 @@
+========================================
+ESP32 MINING MASTER
+========================================
+Channel: 5
+Max Workers: 4
+Mode: UNENCRYPTED ESP-NOW (No peer limit)
+[LED] Single pin RGB mode
+ESP-NOW Init: 0
+ESP-NOW: UNENCRYPTED MODE (No peer limit)
+Broadcast Peer: 0
+ESP-NOW: Ready for unlimited workers
+========================================
+MASTER MAC (UPDATE WORKER config.h):
+E0:72:A1:E8:0C:48
+========================================
+WiFi: Connecting to Patricia27680
+......
+WiFi: 192.168.68.13
+[ 20596][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for pool.solomining.de
+
+Pool: Offline (local mode)
+READY - Waiting for workers...
+========================================
+Workers: 0/0, Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 0/0, Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 0/0, Hashrate: 0.0 KH/s, Shares: 0/0

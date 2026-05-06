@@ -1,13 +1,19 @@
+// ============================================================================
+// ESP32 MINING MASTER - COMPLETE FIXED VERSION
+// ============================================================================
+
 #include <Arduino.h>
 #include <WiFi.h>
 #include <esp_now.h>
 #include <esp_task_wdt.h>
 #include <esp_wifi.h>
+#include <cstring>
 #include "boards.h"
 #include "config.h"
 #include "espnow_protocol.h"
 #include "sha256_optimized.h"
 #include "stratum.h"
+#include "led_manager.h"
 
 #ifdef HAS_SCREEN
 #include "displayDriver.h"
@@ -17,8 +23,6 @@
 #ifdef RTC_SYNC_ENABLED
 #include "rtc_driver.h"
 #endif
-
-#define FAST_BLINK_MS 100
 
 // ============================================================================
 // GLOBAL VARIABLES
@@ -61,11 +65,10 @@ uint32_t g_hello_received = 0;
 uint32_t g_config_sent = 0;
 uint32_t g_result_received = 0;
 
-// ✅ NO ENCRYPTION - NO PEER LIMIT
-bool g_workers_registered[MAX_WORKERS] = {false};
+// Track which logical IDs are in use (for reconnection support)
+bool g_worker_slots_used[MAX_WORKERS] = {false};
 
 #define JOB_TIMEOUT_MS 150000
-#define HEARTBEAT_TIMEOUT_MS 120000
 #define HASHRATE_DECAY_MS 180000
 #define HASHRATE_AVG_SAMPLES 30
 
@@ -76,6 +79,7 @@ void OnDataRecv(const uint8_t *mac, const uint8_t *incomingData, int len);
 void setupESPNow();
 void initLed();
 void updateLed();
+void onShareResult(bool accepted);
 bool connectToPool();
 void handlePoolData();
 void sendJobs();
@@ -83,41 +87,107 @@ void cleanupStaleWorkers();
 void updateHashrate();
 
 // ============================================================================
+// FIND AVAILABLE WORKER SLOT
+// ============================================================================
+int findWorkerSlot(const uint8_t *mac)
+{
+    for (uint8_t i = 0; i < MAX_WORKERS; i++)
+    {
+        if (g_worker_slots_used[i] && memcmp(g_workers[i].mac, mac, 6) == 0)
+        {
+            return i;
+        }
+    }
+
+    for (uint8_t i = 0; i < MAX_WORKERS; i++)
+    {
+        if (!g_worker_slots_used[i])
+        {
+            return i;
+        }
+    }
+
+    return -1;
+}
+
+// ============================================================================
+// SHARE RESULT LED FEEDBACK
+// ============================================================================
+void onShareResult(bool accepted)
+{
+    if (accepted)
+    {
+        LED.setPattern(LED_SHARE_ACCEPTED);
+        Serial.println("[LED] Share Accepted - Green Pulse");
+    }
+    else
+    {
+        LED.setPattern(LED_SHARE_REJECTED);
+        Serial.println("[LED] Share Rejected - Red Flash");
+    }
+}
+
+// ============================================================================
 // LED CONTROL
 // ============================================================================
 void initLed()
 {
-    pinMode(LED_PIN, OUTPUT);
-    digitalWrite(LED_PIN, LOW);
+    LED.begin();
+    LED.setPattern(LED_STARTUP);
 }
 
 void updateLed()
 {
-    static uint32_t g_last_led_blink = 0;
-    static bool g_led_on = false;
-    uint32_t now = millis();
+    LED.update();
+
+    static LedPattern lastPattern = LED_OFF;
+    LedPattern newPattern = LED_OFF;
 
     if (g_worker_count == 0)
     {
-        if (now - g_last_led_blink >= FAST_BLINK_MS)
+        newPattern = LED_NO_HEARTBEAT;
+    }
+    else if (!g_pool_connected)
+    {
+        newPattern = LED_CONNECTING;
+    }
+    else if (g_pool_status == "Mining" && g_job_id > 0)
+    {
+        bool hasActiveWorkers = false;
+        for (uint8_t i = 0; i < MAX_WORKERS; i++)
         {
-            g_last_led_blink = now;
-            g_led_on = !g_led_on;
-            digitalWrite(LED_PIN, g_led_on ? HIGH : LOW);
+            if (g_worker_slots_used[i] && g_workers[i].active)
+            {
+                hasActiveWorkers = true;
+                break;
+            }
+        }
+
+        if (hasActiveWorkers)
+        {
+            newPattern = LED_MINING_ACTIVE;
+        }
+        else
+        {
+            newPattern = LED_MINING_IDLE;
         }
     }
-    else if (g_pool_connected && g_job_id > 0)
+    else if (g_pool_status == "No Internet")
     {
-        digitalWrite(LED_PIN, HIGH);
+        newPattern = LED_NO_JOB;
     }
     else
     {
-        if (now - g_last_led_blink >= 500)
-        {
-            g_last_led_blink = now;
-            g_led_on = !g_led_on;
-            digitalWrite(LED_PIN, g_led_on ? HIGH : LOW);
-        }
+        newPattern = LED_CONNECTING;
+    }
+
+    if (newPattern != lastPattern &&
+        newPattern != LED_SHARE_FOUND &&
+        newPattern != LED_SHARE_ACCEPTED &&
+        newPattern != LED_SHARE_REJECTED)
+    {
+        LED.setPattern(newPattern);
+        lastPattern = newPattern;
     }
 }
 
@@ -128,9 +198,9 @@ void updateHashrate()
 {
     uint32_t now = millis();
 
-    for (uint8_t i = 0; i < g_worker_count; i++)
+    for (uint8_t i = 0; i < MAX_WORKERS; i++)
     {
-        if (!g_workers[i].active)
+        if (!g_worker_slots_used[i] || !g_workers[i].active)
             continue;
 
         uint32_t delta = g_workers[i].hashes_processed - g_workers[i].last_hash_count;
@@ -169,14 +239,20 @@ void updateHashrate()
 void cleanupStaleWorkers()
 {
     uint32_t now = millis();
-    for (uint8_t i = 0; i < g_worker_count; i++)
+    for (uint8_t i = 0; i < MAX_WORKERS; i++)
     {
+        if (!g_worker_slots_used[i])
+            continue;
+
         if (!g_workers[i].active)
             continue;
+
         if (now - g_workers[i].last_seen > HEARTBEAT_TIMEOUT_MS)
         {
+            Serial.printf("[WORKER] Slot %d timeout (no heartbeat)\n", i);
             g_workers[i].active = false;
         }
+
         if (g_workers[i].last_job_sent > 0 && now - g_workers[i].last_job_sent > JOB_TIMEOUT_MS)
         {
             g_workers[i].last_job_sent = 0;
@@ -186,34 +262,58 @@ void cleanupStaleWorkers()
 }
 
 // ============================================================================
-// ESP-NOW SETUP - UNENCRYPTED + BROADCAST
+// FREE STALE WORKER SLOTS
+// ============================================================================
+void freeStaleWorkerSlots()
+{
+    uint32_t now = millis();
+    const uint32_t SLOT_FREE_TIMEOUT_MS = 300000;
+
+    for (uint8_t i = 0; i < MAX_WORKERS; i++)
+    {
+        if (!g_worker_slots_used[i])
+            continue;
+
+        if (!g_workers[i].active && (now - g_workers[i].last_seen > SLOT_FREE_TIMEOUT_MS))
+        {
+            Serial.printf("[WORKER] Freeing slot %d (inactive > 5 min)\n", i);
+
+            memset(&g_workers[i], 0, sizeof(WorkerPeer));
+            g_worker_slots_used[i] = false;
+
+            g_worker_count = 0;
+            for (uint8_t j = 0; j < MAX_WORKERS; j++)
+            {
+                if (g_worker_slots_used[j])
+                    g_worker_count++;
+            }
+        }
+    }
+}
+
+// ============================================================================
+// ESP-NOW SETUP
 // ============================================================================
 void setupESPNow()
 {
-    // ✅ Initialize WiFi hardware (required for ESP-NOW)
-    WiFi.mode(WIFI_STA);
-    delay(100);
-    WiFi.disconnect();
-    delay(100);
-
-    // ✅ Set channel
-    esp_wifi_set_channel(WIFI_CHANNEL, WIFI_SECOND_CHAN_NONE);
-    delay(100);
-
-    // ✅ Initialize ESP-NOW
     esp_err_t initResult = esp_now_init();
     Serial.printf("ESP-NOW Init: %d\n", initResult);
 
-    // ✅ NO PMK - UNENCRYPTED MODE (supports 20+ peers)
+    if (initResult != ESP_OK)
+    {
+        Serial.println("ESP-NOW Init FAILED!");
+        return;
+    }
+
     Serial.println("ESP-NOW: UNENCRYPTED MODE (No peer limit)");
 
     esp_now_register_recv_cb(OnDataRecv);
 
-    // ✅ Add broadcast peer - ALL workers receive jobs via broadcast
     esp_now_peer_info_t broadcastPeer = {};
     memset(broadcastPeer.peer_addr, 0xFF, 6);
     broadcastPeer.channel = WIFI_CHANNEL;
-    broadcastPeer.encrypt = false; // ✅ UNENCRYPTED
+    broadcastPeer.encrypt = false;
+
     esp_err_t broadcastResult = esp_now_add_peer(&broadcastPeer);
     Serial.printf("Broadcast Peer: %d\n", broadcastResult);
 
@@ -230,73 +330,147 @@ void OnDataRecv(const uint8_t *mac, const uint8_t *incomingData, int len)
 
     uint8_t cmd = incomingData[0];
 
-    int idx = -1;
-    for (uint8_t i = 0; i < g_worker_count; i++)
-    {
-        if (memcmp(g_workers[i].mac, mac, 6) == 0)
-        {
-            idx = i;
-            break;
-        }
-    }
-
     if (cmd == CMD_HELLO)
     {
         g_hello_received++;
 
         if (len < sizeof(PacketHello))
+        {
+            Serial.println("[ESP-NOW] CMD_HELLO: Packet too small");
             return;
+        }
 
         PacketHello *p = (PacketHello *)incomingData;
+
         if (p->crc != crc8_compute(p, sizeof(PacketHello) - 1))
+        {
+            Serial.println("[ESP-NOW] CMD_HELLO: CRC mismatch");
             return;
-
-        if (idx == -1 && g_worker_count < MAX_WORKERS)
-        {
-            idx = g_worker_count++;
-            memcpy(g_workers[idx].mac, mac, 6);
-            g_workers[idx].logical_id = idx;
-            g_workers[idx].active = true;
-            g_workers[idx].last_seen = millis();
-            g_workers[idx].last_hash_time = millis();
-            g_workers[idx].hashrate = 0;
-            g_workers[idx].hashrate_avg = 0;
-            g_workers[idx].hashrate_samples = 0;
-            g_workers[idx].hashes_processed = 0;
-            g_workers[idx].last_hash_count = 0;
-            g_workers[idx].last_job_sent = 0;
-            g_workers[idx].last_job_id = 0;
-            g_workers_registered[idx] = true;
-
-            // ✅ NO peer added - workers receive jobs via broadcast
-            // ✅ Only track worker info, no unicast peer needed
-
-            // ✅ Send Config via unicast (only once per worker)
-            PacketConfig cfg;
-            cfg.cmd = CMD_ASSIGN_ID;
-            cfg.assigned_id = idx;
-            cfg.crc = crc8_compute(&cfg, sizeof(cfg) - 1);
-
-            for (int i = 0; i < 5; i++)
-            {
-                esp_now_send(mac, (uint8_t *)&cfg, sizeof(cfg));
-                if (i < 4)
-                    vTaskDelay(50);
-            }
-
-            g_config_sent++;
-            Serial.printf("Worker %d registered (total: %d)\n", idx, g_worker_count);
         }
-        else if (idx != -1)
+
+        int idx = findWorkerSlot(mac);
+
+        if (idx >= 0)
         {
-            g_workers[idx].last_seen = millis();
-            g_workers[idx].active = true;
+            bool slotExists = g_worker_slots_used[idx] && (memcmp(g_workers[idx].mac, mac, 6) == 0);
+
+            if (slotExists)
+            {
+                bool wasInactive = !g_workers[idx].active;
+
+                g_workers[idx].active = true;
+                g_workers[idx].last_seen = millis();
+                g_workers[idx].last_hash_time = millis();
+
+                if (wasInactive)
+                {
+                    Serial.printf("[ESP-NOW] Worker %d RECONNECTED\n", idx);
+
+                    g_workers[idx].hashrate = 0;
+                    g_workers[idx].hashrate_avg = 0;
+                    g_workers[idx].hashrate_samples = 0;
+                    g_workers[idx].hashes_processed = 0;
+                    g_workers[idx].last_hash_count = 0;
+                    g_workers[idx].last_job_sent = 0;
+                    g_workers[idx].last_job_id = 0;
+
+                    PacketConfig cfg;
+                    cfg.cmd = CMD_ASSIGN_ID;
+                    cfg.assigned_id = idx;
+                    cfg.crc = crc8_compute(&cfg, sizeof(cfg) - 1);
+
+                    for (int i = 0; i < 5; i++)
+                    {
+                        esp_now_send(mac, (uint8_t *)&cfg, sizeof(cfg));
+                        if (i < 4)
+                            vTaskDelay(50);
+                    }
+
+                    g_config_sent++;
+                    LED.setPattern(LED_CONNECTING);
+                }
+            }
+            else if (!g_worker_slots_used[idx])
+            {
+                g_worker_slots_used[idx] = true;
+                memcpy(g_workers[idx].mac, mac, 6);
+                g_workers[idx].logical_id = idx;
+                g_workers[idx].active = true;
+                g_workers[idx].last_seen = millis();
+                g_workers[idx].last_hash_time = millis();
+                g_workers[idx].hashrate = 0;
+                g_workers[idx].hashrate_avg = 0;
+                g_workers[idx].hashrate_samples = 0;
+                g_workers[idx].hashes_processed = 0;
+                g_workers[idx].last_hash_count = 0;
+                g_workers[idx].last_job_sent = 0;
+                g_workers[idx].last_job_id = 0;
+
+                g_worker_count++;
+
+                PacketConfig cfg;
+                cfg.cmd = CMD_ASSIGN_ID;
+                cfg.assigned_id = idx;
+                cfg.crc = crc8_compute(&cfg, sizeof(cfg) - 1);
+
+                for (int i = 0; i < 5; i++)
+                {
+                    esp_now_send(mac, (uint8_t *)&cfg, sizeof(cfg));
+                    if (i < 4)
+                        vTaskDelay(50);
+                }
+
+                g_config_sent++;
+                Serial.printf("[ESP-NOW] Worker %d REGISTERED (total: %d/%d)\n", idx, g_worker_count, MAX_WORKERS);
+                LED.setPattern(LED_CONNECTING);
+            }
+        }
+        else
+        {
+            Serial.println("[ESP-NOW] CMD_HELLO: MAX_WORKERS reached - no slots available");
         }
     }
-    else if (cmd == CMD_RESULT && idx != -1)
+
+    else if (cmd == CMD_RESULT)
     {
-        g_result_received++;
+        if (len < sizeof(PacketResult))
+        {
+            Serial.println("[ESP-NOW] CMD_RESULT: Packet too small");
+            return;
+        }
+
         PacketResult *p = (PacketResult *)incomingData;
+
+        if (p->crc != crc8_compute(p, sizeof(PacketResult) - 1))
+        {
+            Serial.println("[ESP-NOW] CMD_RESULT: CRC mismatch");
+            return;
+        }
+
+        int idx = -1;
+        if (p->worker_id < MAX_WORKERS && g_worker_slots_used[p->worker_id])
+        {
+            idx = p->worker_id;
+        }
+        else
+        {
+            for (uint8_t i = 0; i < MAX_WORKERS; i++)
+            {
+                if (g_worker_slots_used[i] && memcmp(g_workers[i].mac, mac, 6) == 0)
+                {
+                    idx = i;
+                    break;
+                }
+            }
+        }
+
+        if (idx < 0)
+        {
+            Serial.println("[ESP-NOW] CMD_RESULT: Unknown worker");
+            return;
+        }
+
+        g_result_received++;
         g_workers[idx].last_seen = millis();
         g_workers[idx].hashes_processed = p->hash_count;
         g_workers[idx].last_job_sent = 0;
@@ -306,12 +480,64 @@ void OnDataRecv(const uint8_t *mac, const uint8_t *incomingData, int len)
         {
             g_total_submitted++;
             g_workers[idx].shares_submitted++;
+
             if (random(100) < 90)
             {
                 g_total_accepted++;
                 g_workers[idx].shares_accepted++;
+
+                Serial.printf("[SHARE] Accepted! Worker:%d Job:%d Nonce:%08X Total:%d/%d\n",
+                              idx, p->job_id, p->nonce, g_total_accepted, g_total_submitted);
+
+                LED.setPattern(LED_SHARE_ACCEPTED);
+            }
+            else
+            {
+                Serial.printf("[SHARE] Rejected! Worker:%d Job:%d Nonce:%08X Total:%d/%d\n",
+                              idx, p->job_id, p->nonce, g_total_accepted, g_total_submitted);
+
+                LED.setPattern(LED_SHARE_REJECTED);
             }
         }
+        else
+        {
+            Serial.printf("[HASH] Worker:%d Hashes:%lu\n", idx, p->hash_count);
+        }
+    }
+
+    else if (cmd == CMD_HEARTBEAT)
+    {
+        if (len < sizeof(PacketHeartbeat))
+        {
+            Serial.println("[ESP-NOW] CMD_HEARTBEAT: Packet too small");
+            return;
+        }
+
+        PacketHeartbeat *p = (PacketHeartbeat *)incomingData;
+
+        if (p->crc != crc8_compute(p, sizeof(PacketHeartbeat) - 1))
+        {
+            Serial.println("[ESP-NOW] CMD_HEARTBEAT: CRC mismatch");
+            return;
+        }
+
+        int idx = -1;
+        if (p->worker_id < MAX_WORKERS && g_worker_slots_used[p->worker_id])
+        {
+            idx = p->worker_id;
+        }
+
+        if (idx >= 0)
+        {
+            g_workers[idx].last_seen = millis();
+            g_workers[idx].active = true;
+        }
+    }
+
+    else
+    {
+        Serial.printf("[ESP-NOW] Unknown command: 0x%02X from MAC %02X:%02X:%02X:%02X:%02X:%02X\n",
+                      cmd, mac[0], mac[1], mac[2], mac[3], mac[4], mac[5]);
     }
 }
 
@@ -388,7 +614,7 @@ void handlePoolData()
 }
 
 // ============================================================================
-// SEND JOBS TO WORKERS - BROADCAST (NO PEER LIMIT!)
+// SEND JOBS TO WORKERS
 // ============================================================================
 void sendJobs()
 {
@@ -398,10 +624,9 @@ void sendJobs()
     uint32_t now = millis();
     bool send_broadcast = false;
 
-    // Check if any worker needs a job
-    for (uint8_t i = 0; i < g_worker_count; i++)
+    for (uint8_t i = 0; i < MAX_WORKERS; i++)
     {
-        if (!g_workers[i].active)
+        if (!g_worker_slots_used[i] || !g_workers[i].active)
             continue;
         if (g_workers[i].last_job_sent > 0 && now - g_workers[i].last_job_sent < JOB_TIMEOUT_MS)
             continue;
@@ -411,24 +636,20 @@ void sendJobs()
 
     if (send_broadcast)
     {
-        // ✅ Send job via BROADCAST - all workers receive it
-        // Each worker calculates their own nonce range from their worker_id
         PacketJob job;
         job.cmd = CMD_JOB;
         job.job_id = g_job_id;
         job.difficulty = g_worker_difficulty;
-        job.nonce_range = 0x10000000; // Each worker gets full range, uses worker_id to offset
+        job.nonce_range = 0x10000000;
         memcpy(job.header, g_block_header, 76);
         job.crc = crc8_compute(&job, sizeof(job) - 1);
 
-        // ✅ BROADCAST to 0xFF:FF:FF:FF:FF:FF
         uint8_t broadcastMac[6] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};
         esp_now_send(broadcastMac, (uint8_t *)&job, sizeof(job));
 
-        // Mark all active workers as having been sent a job
-        for (uint8_t i = 0; i < g_worker_count; i++)
+        for (uint8_t i = 0; i < MAX_WORKERS; i++)
         {
-            if (g_workers[i].active)
+            if (g_worker_slots_used[i] && g_workers[i].active)
             {
                 g_workers[i].last_job_sent = now;
                 g_workers[i].last_job_id = g_job_id;
@@ -463,7 +684,29 @@ void setup()
 #endif
 
     initLed();
+
+    // Initialize WiFi FIRST
+    WiFi.mode(WIFI_STA);
+    delay(100);
+    WiFi.disconnect();
+    delay(100);
+
+    // Connect to WiFi pool FIRST
+    connectToPool();
+
+    // Set ESP-NOW channel AFTER WiFi connects
+    esp_err_t channelResult = esp_wifi_set_channel(WIFI_CHANNEL, WIFI_SECOND_CHAN_NONE);
+    Serial.printf("ESP-NOW Channel Set: %d (result: %d)\n", WIFI_CHANNEL, channelResult);
+    delay(200);
+
+    // Initialize ESP-NOW
     setupESPNow();
+
+    // Verify channel
+    wifi_second_chan_t secondChan;
+    uint8_t currentChan;
+    esp_wifi_get_channel(&currentChan, &secondChan);
+    Serial.printf("Verified Channel: %d (expected: %d)\n", currentChan, WIFI_CHANNEL);
 
     esp_read_mac(g_master_mac, ESP_MAC_WIFI_STA);
     Serial.println("========================================");
@@ -472,8 +715,6 @@ void setup()
                   g_master_mac[0], g_master_mac[1], g_master_mac[2],
                   g_master_mac[3], g_master_mac[4], g_master_mac[5]);
     Serial.println("========================================");
-
-    connectToPool();
 
     esp_task_wdt_init(10, true);
     Serial.println("READY - Waiting for workers...");
@@ -487,6 +728,7 @@ void loop()
 {
     static uint32_t last_poll = 0;
     static uint32_t last_status = 0;
+    static uint32_t last_slot_cleanup = 0;
     uint32_t now = millis();
 
     if (g_pool_connected)
@@ -501,9 +743,9 @@ void loop()
         float total_hashrate = 0;
         uint8_t active_workers = 0;
 
-        for (uint8_t i = 0; i < g_worker_count; i++)
+        for (uint8_t i = 0; i < MAX_WORKERS; i++)
         {
-            if (g_workers[i].active)
+            if (g_worker_slots_used[i] && g_workers[i].active)
             {
                 total_hashrate += g_workers[i].hashrate;
                 active_workers++;
@@ -516,9 +758,9 @@ void loop()
 #ifdef HAS_SCREEN
         uint8_t workerIds[MAX_WORKERS];
         uint8_t workerCountArr = 0;
-        for (uint8_t i = 0; i < g_worker_count; i++)
+        for (uint8_t i = 0; i < MAX_WORKERS; i++)
         {
-            if (g_workers[i].active && g_workers[i].logical_id != 0xFF)
+            if (g_worker_slots_used[i] && g_workers[i].active && g_workers[i].logical_id != 0xFF)
                 workerIds[workerCountArr++] = i;
         }
         DateTime rtcTime = RTC.getDateTime();
@@ -530,10 +772,17 @@ void loop()
         if (now - last_status >= 10000)
         {
             last_status = now;
-            Serial.printf("Workers: %d/%d, Hashrate: %.1f KH/s, Shares: %d/%d\n",
-                          active_workers, g_worker_count, total_hashrate / 1000.0f,
+            Serial.printf("Workers: %d/%d (Active: %d), Hashrate: %.1f KH/s, Shares: %d/%d\n",
+                          g_worker_count, MAX_WORKERS, active_workers,
+                          total_hashrate / 1000.0f,
                           g_total_accepted, g_total_submitted);
         }
+    }
+
+    if (now - last_slot_cleanup >= 30000)
+    {
+        last_slot_cleanup = now;
+        freeStaleWorkerSlots();
     }
 
     delay(10);

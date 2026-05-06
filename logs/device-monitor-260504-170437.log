@@ -1,0 +1,39 @@
+========================================
+ESP32 MINING MASTER
+========================================
+Channel: 6
+Max Workers: 4
+Mode: UNENCRYPTED ESP-NOW (No peer limit)
+[LED] NeoPixel initialized on GPIO 48
+WiFi Channel Set: 6 (result: 0)
+ESP-NOW Init: 0
+Broadcast Peer: 0
+ESP-NOW: Ready for unlimited workers
+Verified Channel: 6 (expected: 6)
+========================================
+MASTER MAC (UPDATE WORKER config.h):
+E0:72:A1:E9:30:0C
+========================================
+WiFi: Connecting to Patricia27680
+[ESP-NOW] Worker 0 REGISTERED (total: 1/4)
+[  4187][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 202 - AUTH_FAIL
+...
+WiFi: 192.168.68.21
+[Stratum] Sending subscribe...
+{"id": 1, "method": "mining.subscribe", "params": ["ESPMiner/2.0"]}
+[Stratum] Subscribed - Extranonce1: e27ee71d, Size: 4
+[Stratum] Sending authorize...
+{"id": 2, "method": "mining.authorize", "params": ["bc1q5057sfxgs5nc5703wk9x7ecvsc95042tmyskk8", "x"]}
+[Stratum] Suggest difficulty: {"id":3,"method":"mining.suggest_difficulty","params":[0.001000]}
+
+Pool: Connected
+READY - Waiting for workers...
+========================================
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+[Stratum] Parsing set_difficulty...
+[Stratum] Difficulty set to: 100000.000000
+E (11714) ESPNOW: Peer channel is not equal to the home channel, send fail!
+Job 1 broadcast to all workers
+[Stratum] Parsing set_difficulty...
+[Stratum] Difficulty set to: 0.001000
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0

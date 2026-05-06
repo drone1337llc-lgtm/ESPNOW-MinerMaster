@@ -1,0 +1,51 @@
+========================================
+ESP32 MINING MASTER
+========================================
+Channel: 5
+Max Workers: 4
+Mode: UNENCRYPTED ESP-NOW (No peer limit)
+[LED] NeoPixel initialized on GPIO 48
+ESP-NOW Init: 0
+ESP-NOW: UNENCRYPTED MODE (No peer limit)
+Broadcast Peer: 0
+ESP-NOW: Ready for unlimited workers
+========================================
+MASTER MAC (UPDATE WORKER config.h):
+E0:72:A1:E8:0C:48
+========================================
+WiFi: Connecting to Patricia27680
+[ESP-NOW] Worker 0 REGISTERED (total: 1/4)
+...
+WiFi: 192.168.68.13
+[ 10803][I][WiFiClient.cpp:260] connect(): select returned due to timeout 3000 ms for fd 48
+
+Pool: Offline (local mode)
+READY - Waiting for workers...
+========================================
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+[ESP-NOW] Unknown command: 0x03 from MAC E0:72:A1:E9:30:0C
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+[ESP-NOW] Unknown command: 0x03 from MAC E0:72:A1:E9:30:0C
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0

@@ -66,12 +66,6 @@
 #define I2C_SDA_PIN 21
 #define I2C_SCL_PIN 22
 
-#else
-#ifndef HAS_SCREEN
-#define HAS_SCREEN false
-#endif
-#define I2C_SDA_PIN 21
-#define I2C_SCL_PIN 22
 #endif
 
 #endif

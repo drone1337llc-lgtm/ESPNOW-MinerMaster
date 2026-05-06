@@ -8,12 +8,16 @@
 // ============================================================================
 
 // --- Network ---
-#define WIFI_CHANNEL 5
+
+//#define WIFI_CHANNEL 6 // Master 2
 #define ESP_NOW_PMK "01234567890123456789012345678901"
-#define MAX_WORKERS 10
+#define MAX_WORKERS 4
 
 // --- Master ESP-NOW MAC (from Master Serial Output) ---
-// #define MASTER_ESPNOW_MAC {0x20, 0xE7, 0xC8, 0xD2, 0xC1, 0xF4}
+#define WIFI_CHANNEL 1 // Master 1
+//#define MASTER_ESPNOW_MAC {0xE0, 0x72, 0xA1, 0xE8, 0x0C, 0x48} // Master 1
+//#define WIFI_CHANNEL 6  // Master 2 
+//#define MASTER_ESPNOW_MAC {0xE0, 0x72, 0xA1, 0xE9, 0x30, 0x0C} // Master 2
 
 // --- AP Mode Settings (Master) ---
 #define AP_SSID "ESP-Miner-Master"
@@ -70,7 +74,7 @@
 #ifdef MASTER_DEVICE
 #include "boards.h"
 
-#define LED_PIN 2 
+#define LED_PIN 48 
 #define LED_CHANNEL 0
 #define LED_FREQ 5000
 #define LED_RESOLUTION 8
@@ -78,6 +82,8 @@
 #define FAST_BLINK_MS 100
 #define SERIAL_OUTPUT_INTERVAL_MS 1000
 #define LED_UPDATE_INTERVAL_MS 10
+#define I2C_SDA_PIN 8
+#define I2C_SCL_PIN 9
 #endif
 
 // ============================================================================

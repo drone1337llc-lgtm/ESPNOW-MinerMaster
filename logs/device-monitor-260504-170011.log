@@ -1,0 +1,25 @@
+========================================
+ESP32 MINING MASTER
+========================================
+Channel: 6
+Max Workers: 4
+Mode: UNENCRYPTED ESP-NOW (No peer limit)
+[LED] NeoPixel initialized on GPIO 48
+WiFi Channel Set: 6 (result: 0)
+ESP-NOW Init: 0
+Broadcast Peer: 0
+ESP-NOW: Ready for unlimited workers
+Verified Channel: 6 (expected: 6)
+========================================
+MASTER MAC (UPDATE WORKER config.h):
+E0:72:A1:E9:30:0C
+========================================
+WiFi: Connecting to Patricia27680
+[ESP-NOW] Worker 0 REGISTERED (total: 1/4)
+.....[  6261][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 39 - TIMEOUT
+..[  7424][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 39 - TIMEOUT
+.......................
+Pool: Offline (local mode)
+READY - Waiting for workers...
+========================================
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0

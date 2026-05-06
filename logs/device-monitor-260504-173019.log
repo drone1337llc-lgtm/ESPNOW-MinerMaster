@@ -1,0 +1,577 @@
+========================================
+ESP32 MINING MASTER
+========================================
+Channel: 1
+Max Workers: 4
+Mode: UNENCRYPTED ESP-NOW (No peer limit)
+[LED] NeoPixel initialized on GPIO 48
+WiFi: Connecting to Patricia27680
+..[  4605][W][WiFiGeneric.cpp:1062] _eventCallback(): Reason: 2 - AUTH_EXPIRE
+...
+WiFi: 192.168.68.25
+[Stratum] Sending subscribe...
+{"id": 1, "method": "mining.subscribe", "params": ["ESPMiner/2.0"]}
+[Stratum] Subscribe failed
+[Stratum] Sending authorize...
+{"id": 2, "method": "mining.authorize", "params": ["bc1q5057sfxgs5nc5703wk9x7ecvsc95042tmyskk8", "x"]}
+[Stratum] Suggest difficulty: {"id":3,"method":"mining.suggest_difficulty","params":[0.001000]}
+
+Pool: Connected
+ESP-NOW Channel Set: 1 (result: -1)
+ESP-NOW Init: 0
+ESP-NOW: UNENCRYPTED MODE (No peer limit)
+Broadcast Peer: 0
+ESP-NOW: Ready for unlimited workers
+Verified Channel: 5 (expected: 1)
+========================================
+MASTER MAC (UPDATE WORKER config.h):
+E0:72:A1:E8:0C:48
+========================================
+READY - Waiting for workers...
+========================================
+Workers: 0/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+[Stratum] Parsing set_difficulty...
+[Stratum] Difficulty set to: 0.001000
+Workers: 0/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 0/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 0/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 0/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 0/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 0/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 0/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 0/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 0/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 0/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 0/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 0/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 0/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 0/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 0/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 0/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+E (171600) ESPNOW: Peer channel is not equal to the home channel, send fail!
+Job 4 broadcast to all workers
+[ESP-NOW] Worker 0 REGISTERED (total: 1/4)
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+[WORKER] Slot 0 timeout (no heartbeat)
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+[ESP-NOW] Worker 0 RECONNECTED
+E (296631) ESPNOW: Peer channel is not equal to the home channel, send fail!
+Job 6 broadcast to all workers
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+[WORKER] Slot 0 timeout (no heartbeat)
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+E (381453) ESPNOW: Peer channel is not equal to the home channel, send fail!
+Job 8 broadcast to all workers
+[ESP-NOW] Worker 1 REGISTERED (total: 2/4)
+Workers: 2/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+[WORKER] Slot 1 timeout (no heartbeat)
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+[ESP-NOW] Worker 0 RECONNECTED
+E (488586) ESPNOW: Peer channel is not equal to the home channel, send fail!
+Job 9 broadcast to all workers
+Workers: 2/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+[WORKER] Slot 0 timeout (no heartbeat)
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+[ESP-NOW] Worker 0 RECONNECTED
+E (590493) ESPNOW: Peer channel is not equal to the home channel, send fail!
+Job 11 broadcast to all workers
+Workers: 2/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+[WORKER] Slot 0 timeout (no heartbeat)
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+[WORKER] Freeing slot 1 (inactive > 5 min)
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+[ESP-NOW] Worker 0 RECONNECTED
+E (762969) ESPNOW: Peer channel is not equal to the home channel, send fail!
+Job 15 broadcast to all workers
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+[WORKER] Slot 0 timeout (no heartbeat)
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+[ESP-NOW] Worker 0 RECONNECTED
+E (844977) ESPNOW: Peer channel is not equal to the home channel, send fail!
+Job 16 broadcast to all workers
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+[WORKER] Slot 0 timeout (no heartbeat)
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+[ESP-NOW] Worker 0 RECONNECTED
+E (1160145) ESPNOW: Peer channel is not equal to the home channel, send fail!
+Job 21 broadcast to all workers
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+[WORKER] Slot 0 timeout (no heartbeat)
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+[ESP-NOW] Worker 0 RECONNECTED
+E (1222054) ESPNOW: Peer channel is not equal to the home channel, send fail!
+Job 22 broadcast to all workers
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+[WORKER] Slot 0 timeout (no heartbeat)
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+[ESP-NOW] Worker 0 RECONNECTED
+E (1260445) ESPNOW: Peer channel is not equal to the home channel, send fail!
+Job 23 broadcast to all workers
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+[WORKER] Slot 0 timeout (no heartbeat)
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+[ESP-NOW] Worker 0 RECONNECTED
+E (1325772) ESPNOW: Peer channel is not equal to the home channel, send fail!
+Job 24 broadcast to all workers
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+[WORKER] Slot 0 timeout (no heartbeat)
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+[ESP-NOW] Worker 0 RECONNECTED
+E (1389690) ESPNOW: Peer channel is not equal to the home channel, send fail!
+Job 25 broadcast to all workers
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+[WORKER] Slot 0 timeout (no heartbeat)
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+[ESP-NOW] Worker 0 RECONNECTED
+E (1415017) ESPNOW: Peer channel is not equal to the home channel, send fail!
+Job 26 broadcast to all workers
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+[WORKER] Slot 0 timeout (no heartbeat)
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+[ESP-NOW] Worker 0 RECONNECTED
+E (1484563) ESPNOW: Peer channel is not equal to the home channel, send fail!
+Job 27 broadcast to all workers
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+[WORKER] Slot 0 timeout (no heartbeat)
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+[ESP-NOW] Worker 0 RECONNECTED
+E (1536221) ESPNOW: Peer channel is not equal to the home channel, send fail!
+Job 28 broadcast to all workers
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+[WORKER] Slot 0 timeout (no heartbeat)
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+[ESP-NOW] Worker 0 RECONNECTED
+E (1612602) ESPNOW: Peer channel is not equal to the home channel, send fail!
+Job 29 broadcast to all workers
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+[WORKER] Slot 0 timeout (no heartbeat)
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+[ESP-NOW] Worker 0 RECONNECTED
+E (1713104) ESPNOW: Peer channel is not equal to the home channel, send fail!
+Job 31 broadcast to all workers
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+[WORKER] Slot 0 timeout (no heartbeat)
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+[ESP-NOW] Worker 0 RECONNECTED
+E (1841143) ESPNOW: Peer channel is not equal to the home channel, send fail!
+Job 33 broadcast to all workers
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+[WORKER] Slot 0 timeout (no heartbeat)
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+[ESP-NOW] Worker 0 RECONNECTED
+E (1864661) ESPNOW: Peer channel is not equal to the home channel, send fail!
+Job 33 broadcast to all workers
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+[WORKER] Slot 0 timeout (no heartbeat)
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+E (1908682) ESPNOW: Peer channel is not equal to the home channel, send fail!
+Job 34 broadcast to all workers
+[ESP-NOW] Worker 1 REGISTERED (total: 2/4)
+Workers: 2/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+[WORKER] Slot 1 timeout (no heartbeat)
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+[ESP-NOW] Worker 0 RECONNECTED
+E (2026469) ESPNOW: Peer channel is not equal to the home channel, send fail!
+Job 36 broadcast to all workers
+Workers: 2/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+[WORKER] Slot 0 timeout (no heartbeat)
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+[ESP-NOW] Worker 0 RECONNECTED
+E (2159533) ESPNOW: Peer channel is not equal to the home channel, send fail!
+Job 38 broadcast to all workers
+Workers: 2/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+[WORKER] Slot 0 timeout (no heartbeat)
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+[WORKER] Freeing slot 1 (inactive > 5 min)
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+E (2297622) ESPNOW: Peer channel is not equal to the home channel, send fail!
+Job 41 broadcast to all workers
+[ESP-NOW] Worker 1 REGISTERED (total: 2/4)
+Workers: 2/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+[WORKER] Slot 1 timeout (no heartbeat)
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+[ESP-NOW] Worker 0 RECONNECTED
+E (2391087) ESPNOW: Peer channel is not equal to the home channel, send fail!
+Job 43 broadcast to all workers
+Workers: 2/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+[WORKER] Slot 0 timeout (no heartbeat)
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+[ESP-NOW] Worker 0 RECONNECTED
+E (2552491) ESPNOW: Peer channel is not equal to the home channel, send fail!
+Job 46 broadcast to all workers
+Workers: 2/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 2/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+[WORKER] Slot 0 timeout (no heartbeat)
+Workers: 2/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+[ESP-NOW] Worker 0 RECONNECTED
+E (2599727) ESPNOW: Peer channel is not equal to the home channel, send fail!
+Job 46 broadcast to all workers
+Workers: 2/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+[WORKER] Freeing slot 1 (inactive > 5 min)
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+[WORKER] Slot 0 timeout (no heartbeat)
+[ESP-NOW] Worker 0 RECONNECTED
+E (2620832) ESPNOW: Peer channel is not equal to the home channel, send fail!
+Job 47 broadcast to all workers
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+[WORKER] Slot 0 timeout (no heartbeat)
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+[ESP-NOW] Worker 0 RECONNECTED
+E (2669475) ESPNOW: Peer channel is not equal to the home channel, send fail!
+Job 47 broadcast to all workers
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+[WORKER] Slot 0 timeout (no heartbeat)
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+[ESP-NOW] Worker 0 RECONNECTED
+E (2785050) ESPNOW: Peer channel is not equal to the home channel, send fail!
+Job 49 broadcast to all workers
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+[WORKER] Slot 0 timeout (no heartbeat)
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+[ESP-NOW] Worker 0 RECONNECTED
+E (2864246) ESPNOW: Peer channel is not equal to the home channel, send fail!
+Job 51 broadcast to all workers
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+[WORKER] Slot 0 timeout (no heartbeat)
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+[ESP-NOW] Worker 0 RECONNECTED
+E (2895000) ESPNOW: Peer channel is not equal to the home channel, send fail!
+Job 51 broadcast to all workers
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+[WORKER] Slot 0 timeout (no heartbeat)
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+[ESP-NOW] Worker 0 RECONNECTED
+E (2930177) ESPNOW: Peer channel is not equal to the home channel, send fail!
+Job 52 broadcast to all workers
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+[WORKER] Slot 0 timeout (no heartbeat)
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+[ESP-NOW] Worker 0 RECONNECTED
+E (3148465) ESPNOW: Peer channel is not equal to the home channel, send fail!
+Job 55 broadcast to all workers
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+[WORKER] Slot 0 timeout (no heartbeat)
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+[ESP-NOW] Worker 0 RECONNECTED
+E (3181231) ESPNOW: Peer channel is not equal to the home channel, send fail!
+Job 56 broadcast to all workers
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+[WORKER] Slot 0 timeout (no heartbeat)
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+[ESP-NOW] Worker 0 RECONNECTED
+E (3360745) ESPNOW: Peer channel is not equal to the home channel, send fail!
+Job 59 broadcast to all workers
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+[WORKER] Slot 0 timeout (no heartbeat)
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+[ESP-NOW] Worker 0 RECONNECTED
+E (3429097) ESPNOW: Peer channel is not equal to the home channel, send fail!
+Job 60 broadcast to all workers
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+[WORKER] Slot 0 timeout (no heartbeat)
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+[ESP-NOW] Worker 0 RECONNECTED
+E (3474524) ESPNOW: Peer channel is not equal to the home channel, send fail!
+Job 61 broadcast to all workers
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+[WORKER] Slot 0 timeout (no heartbeat)
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+[ESP-NOW] Worker 0 RECONNECTED
+E (3742259) ESPNOW: Peer channel is not equal to the home channel, send fail!
+Job 65 broadcast to all workers
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+[WORKER] Slot 0 timeout (no heartbeat)
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+[ESP-NOW] Worker 0 RECONNECTED
+E (3839345) ESPNOW: Peer channel is not equal to the home channel, send fail!
+Job 67 broadcast to all workers
+Workers: 1/4 (Active: 1), Hashrate: 0.0 KH/s, Shares: 0/0
+[WORKER] Slot 0 timeout (no heartbeat)
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
+Workers: 1/4 (Active: 0), Hashrate: 0.0 KH/s, Shares: 0/0
